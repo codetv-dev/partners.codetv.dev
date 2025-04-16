@@ -1,5 +1,13 @@
 ---
 import Header from '../components/header.astro';
+
+const title = 'Reach developers with content they’ll want to watch · CodeTV';
+const description =
+	'Developer-focused companies choose CodeTV because we know how to talk to software engineers. We’re devs who make fun, effective content.';
+const image =
+	'https://res.cloudinary.com/jlengstorf/image/upload/v1744847371/codetv/partners/codetv-partners-social.jpg';
+const imageAlt =
+	'Michael Liendo and Jason Lengstorf on the set of Web Dev Challenge S2.E1 with the text overlay, “Tell stories developers want to watch.”';
 ---
 
 <!doctype html>
@@ -16,11 +24,33 @@ import Header from '../components/header.astro';
 
 		<title>Partner with CodeTV</title>
 
+		<slot name="head">
+			<meta name="description" content={description} />
+			<meta name="image" content={image} />
+
+			<meta property="og:type" content="website" />
+			<meta property="og:title" content={title} />
+			<meta property="og:site_name" content="Jason Lengstorf" />
+			<meta property="og:description" content={description} />
+			<meta property="og:url" content={Astro.url} />
+
+			<meta property="og:image" content={image} />
+			<meta property="og:image:width" content="1600" />
+			<meta property="og:image:height" content="900" />
+			<meta property="og:image:alt" content={imageAlt} />
+
+			<meta name="twitter:dnt" content="on" />
+			<meta name="twitter:card" content="summary_large_image" />
+			<meta name="twitter:description" content={description} />
+			<meta name="twitter:image" content={image} />
+		</slot>
+
 		<script src="https://cdn.usefathom.com/script.js" data-site="WEYNCCIA" defer
 		></script>
 	</head>
 	<body>
 		<Header />
+
 		<slot />
 	</body>
 </html>
